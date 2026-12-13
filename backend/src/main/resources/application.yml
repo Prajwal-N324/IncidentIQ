@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: incidentiq
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/incidentiq
+    username: incidentiq_user
+    password: incidentiq_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  ai:
+    openai:
+      api-key: ${AI_API_KEY:dummy-key-for-local-compile}
+      base-url: ${AI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai/}
+      chat:
+        options:
+          model: ${AI_CHAT_MODEL:gemini-2.5-flash}
+          temperature: 0.1
+      embedding:
+        options:
+          model: ${AI_EMBEDDING_MODEL:gemini-embedding-001}
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dGhpcy1pcy1hLXZlcnktc2VjdXJlLTI1Ni1iaXQtc2VjcmV0LWtleS1mb3ItaW5jaWRlbnRpcQ==}
+    expiration-ms: 86400000
+  seed:
+    runbooks: ${SEED_RUNBOOKS:false}

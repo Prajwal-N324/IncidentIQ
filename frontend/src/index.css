@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FAF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F5F5F4;
+  --color-surface-showcase: #F5F3EE;
+  --color-border-hairline: #E7E5E4;
+  --color-ink: #18181B;
+  --color-ink-hover: #27272A;
+  --color-stone-body: #57534E;
+  --color-stone-muted: #78716C;
+  --color-emerald-accent: #059669;
+  --color-amber-accent: #D97706;
+  --color-crimson-accent: #DC2626;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FAF9F6;
+    color: #18181B;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-paper-grain {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E7E5E4;
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 8px 24px -12px rgba(24, 24, 27, 0.08);
+}
