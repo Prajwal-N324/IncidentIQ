@@ -23,8 +23,10 @@ spring:
       base-url: ${AI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai/}
       chat:
         options:
-          model: ${AI_CHAT_MODEL:gemini-2.5-flash}
+          model: ${AI_CHAT_MODEL:gemini-3.5-flash-lite}
           temperature: 0.1
+          response-format:
+            type: JSON_OBJECT
       embedding:
         options:
           model: ${AI_EMBEDDING_MODEL:gemini-embedding-001}

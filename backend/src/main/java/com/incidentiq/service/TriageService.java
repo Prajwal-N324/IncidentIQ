@@ -43,6 +43,7 @@ public class TriageService {
                for the affected service before finalizing severity and impact.
             4. Never invent logs, stack traces, or runbook titles that were not provided.
             5. Return a confidenceScore between 0.0 and 1.0 reflecting how strongly the evidence supports your diagnosis.
+            6. Output ONLY raw valid JSON matching the requested schema without markdown code fences.
             """;
 
     private final IncidentRepository incidentRepository;
