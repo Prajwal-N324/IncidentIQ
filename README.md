@@ -4,6 +4,14 @@ On-call engineers face intense alert fatigue when sifting through noisy stack tr
 
 ---
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://incident-iq-dun.vercel.app
+- **Backend Health Check (Render):** https://incidentiq-backend-wr50.onrender.com/api/health
+- **Backend API Base URL (Render):** https://incidentiq-backend-wr50.onrender.com
+
+---
+
 ## Architecture
 
 ```text
