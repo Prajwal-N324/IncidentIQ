@@ -57,6 +57,13 @@ class IncidentIqIntegrationTest {
     void fullAuthIncidentRbacAndDashboardFlowAgainstPgvectorContainer() throws Exception {
         assertThat(postgres.isRunning()).isTrue();
 
+        // 0. Public health endpoint -> 200 without auth
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ok"))
+                .andExpect(jsonPath("$.service").value("incidentiq"))
+                .andExpect(jsonPath("$.timestamp").isNotEmpty());
+
         // 1. Register ON_CALL_ENGINEER -> 201 with JWT
         String engineerPayload = """
                 {
